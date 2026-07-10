@@ -1,0 +1,177 @@
+
+        
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center; 
+            align-items: flex-start; 
+            gap: 25px; 
+            padding-top: 40px; 
+            box-sizing: border-box; 
+            background-color: #CCE2FF; /* Azul bebê */
+            color: #4A5568; 
+        }
+
+        .title {
+            font-size: 28px;
+            color: #5B92E5;
+            text-shadow: 2px 2px 0px #ffffff;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        p { 
+            font-size: 16px;
+            color: #6B7280;
+        }
+
+        /* Pop-up de Instruções Inicial */
+        #instructions {
+            width: 85%;
+            max-width: 320px;
+            border: 4px solid #B4D4FF;
+            border-radius: 20px;
+            background: #FFFFFF;
+            box-shadow: 0 8px 24px rgba(149, 173, 204, 0.3);
+            padding: 20px;
+            text-align: center;
+        }
+
+        #instructions h2 {
+            color: #5B92E5;
+            font-size: 22px;
+            margin-top: 0;
+        }
+
+        #instructions img {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 2px solid #E2EEFF;
+            margin-bottom: 15px;
+        }
+
+        #instructions::backdrop {
+            background-color: rgba(204, 226, 255, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Tabuleiro de Jogo */
+        .AreaJ {
+            width: 300px;  
+            height: 500px; 
+            border: 5px solid #A3C9E8; 
+            border-radius: 18px; 
+            background-color: #FFFFFF; 
+            background-size: 25px 25px;
+            background-image: 
+                linear-gradient(to bottom, #F0F6FF 1px, transparent 1px),
+                linear-gradient(to right, #F0F6FF 1px, transparent 1px);
+            position: relative;
+            box-shadow: 0 10px 25px rgba(163, 201, 232, 0.4);
+            overflow: hidden;
+        }
+
+        /* Painéis Laterais */
+        .painel-esquerdo, .painel-lateral {
+            width: 160px;
+            padding: 20px;
+            border: 4px solid #A3C9E8;  
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(163, 201, 232, 0.3);
+        }
+
+        .painel-esquerdo h2, .painel-lateral h2, .titulo-proxima, .titulo-placar {
+            margin: 0;
+            padding-bottom: 8px;
+            font-size: 18px;
+            color: #5B92E5;
+            border-bottom: 2px dashed #E2EEFF;
+            margin-top: 15px;
+        }
+
+        .painel-esquerdo h2:first-of-type, .painel-lateral h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .placar-valor {
+            font-size: 32px;
+            font-weight: bold;
+            color: #7FB5FF;
+            margin-top: 5px;
+        }
+
+        .placar-nome {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FFB7CA; 
+            margin-top: 5px;
+            height: 25px;
+        }
+
+        /* Slider de Volume */
+        .controlo-volume { margin-top: 20px; }
+        .controlo-volume label {
+            font-size: 14px; color: #7A8B99; font-weight: bold; display: block; margin-bottom: 8px;
+        }
+        #volume-slider {
+            -webkit-appearance: none; appearance: none; width: 100%; height: 6px; background: #E2EEFF; border-radius: 10px; outline: none;
+        }
+        #volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; width: 16px; height: 16px; background: #FFB7CA; border-radius: 50%; cursor: pointer;
+        }
+
+        /* Container Próxima Peça */
+        #proxima-peca-container {
+            width: 100px; height: 100px; background-color: #F5F9FF; border: 2px solid #E2EEFF; border-radius: 12px; margin: 12px auto 0 auto; display: flex; justify-content: center; align-items: center;
+        }
+        #proxima-peca-container .peca { position: relative !important; top: auto !important; left: auto !important; }
+
+        /* Botões */
+        .controlos-jogo { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+        .btn-jogo {
+            padding: 10px 12px; font-size: 14px; font-weight: bold; color: #FFFFFF; background-color: #FFB7CA; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 0px #E594A8; transition: all 0.1s ease;
+        }
+        .btn-jogo:hover { background-color: #FFA4BC; transform: translateY(1px); box-shadow: 0 3px 0px #E594A8; }
+        .btn-jogo:active { transform: translateY(4px); box-shadow: 0 0px 0px transparent; }
+        .btn-jogo:disabled { background-color: #D3E2F2; box-shadow: none; cursor: not-allowed; color: #A3B8CC; }
+        #pause-button.pausado { background-color: #7FB5FF; box-shadow: 0 4px 0px #5B92E5; }
+
+        /* Peças do Jogo */
+        .peca { position: 
+        absolute; display: 
+        grid; }
+        .quadradinho, .quadradinho-estatico {
+            width: 25px; height: 25px; border: 1.5px solid #FFFFFF; box-sizing: border-box; border-radius: 4px;
+        }
+        .quadradinho-estatico { position: absolute; }
+
+        /* Cores das Peças (Candy Pastel) */
+        .tipo-I, .peca.tipo-I .quadradinho { background-color: #B4D4FF; } 
+        .tipo-O, .peca.tipo-O .quadradinho { background-color: #FFE4AF; } 
+        .tipo-T, .peca.tipo-T .quadradinho { background-color: #E3CEF6; } 
+        .tipo-S, .peca.tipo-S .quadradinho { background-color: #C1EED0; } 
+        .tipo-L, .peca.tipo-L .quadradinho { background-color: #FFC0CB; } 
+        .tipo-J, .peca.tipo-J .quadradinho { background-color: #A7C7E7; }
+
+        /* Sistema de Modais */
+        .oculto { display: none !important; }
+        #modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(163, 201, 232, 0.5); backdrop-filter: blur(4px); z-index: 1000;
+        }
+        .modal {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: #FFFFFF; border: 4px solid #A3C9E8; border-radius: 24px; padding: 25px; width: 280px; box-shadow: 0 12px 30px rgba(91, 146, 229, 0.25); z-index: 1001; text-align: center;
+        }
+        .modal h2 { margin-top: 0; color: #5B92E5; }
+        .form-recorde { margin-top: 15px; display: flex; flex-direction: column; gap: 12px; }
+        .form-recorde input[type="text"] {
+            padding: 8px; font-size: 16px; text-align: center; border: 2px solid #E2EEFF; border-radius: 10px; outline: none; color: #4A5568;
+        }
+        .form-recorde input[type="text"]:focus { border-color: #FFB7CA; }
+        #easter-egg-image { width: 100%; max-height: 200px; object-fit: contain; border-radius: 12px; margin-bottom: 10px; }
