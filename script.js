@@ -1,16 +1,4 @@
-function showTime() {
-};
 
-document.addEventListener('DOMContentLoaded', () => {
-  const instructions = document.getElementById('instructions');
-  const close_button = document.getElementById('close');
-  
-  setTimeout(() => {
-    if(instructions){
-      instructions.showModal();
-      
-    }
-  }, 3000);
   
   //adiciona a funcionalidade de fechar o dialogo ao clicar no botão close
   instructions.addEventListener('click', () => {
